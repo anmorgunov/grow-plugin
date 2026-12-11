@@ -9,7 +9,6 @@
         {
             "name": "grow-planning",
             "source": "./plugins/grow-planning",
-            "description": "Plan Grow projects, tasks, arcs and calendars through Grow's scoped planning API.",
             "category": "productivity"
         }
     ]

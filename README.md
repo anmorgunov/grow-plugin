@@ -22,7 +22,9 @@ codex plugin marketplace add anmorgunov/grow-plugin
 codex plugin add grow-planning@grow
 ```
 
-Open a fresh Codex conversation, select Grow, and ask to connect your account. In Grow Settings, create a personal-agent connection, choose its permissions, and copy the one-time key. Follow the setup skill to save it using the hidden macOS Keychain prompt. Never paste a key into chat. Claude Code and Codex share the same Keychain credential and saved connection, so connecting once is enough for both.
+Open a fresh Codex conversation, select Grow, and ask to connect your account.
+
+In Grow Settings, create a personal-agent connection, choose its permissions, and copy the one-time key. Follow the setup skill to save it using the hidden macOS Keychain prompt. Never paste a key into chat. Claude Code and Codex share the same Keychain credential and saved connection, so connecting once is enough for both.
 
 ## Update
 
@@ -51,9 +53,11 @@ codex plugin list --marketplace grow --json
 
 Check the marketplace source first, inspect refresh errors, and verify the installed version and cached manifest. Keep `grow` explicit so other marketplaces are not refreshed. An isolated synthetic Git marketplace test on Codex CLI 0.162.1 confirmed that refresh also updated the installed plugin from 0.2.1 to 0.2.2; no separate install was needed. If your host refreshes the catalog but leaves an existing enabled installation behind, run `codex plugin add grow-planning@grow --json` and verify its installed version and path again. A disabled installation should remain disabled.
 
-Open a fresh Codex conversation and select Grow to load updated skills. For ChatGPT desktop local-marketplace installs, restart the app and test in a new chat; see [official OpenAI packaging guidance](https://developers.openai.com/plugins/build/plugins). After verification, the agent can run the newly installed Grow CLI's `capabilities` command with the existing credential and no environment override. Package updates and server capabilities are checked separately. Requests report the installed manifest version in `X-Grow-Plugin-Version`; a server update advisory prompts the agent to offer this workflow, without automatically refreshing or retrying commands. Successful command receipts remain valid, and uncertain writes must be recovered with their original mutation ID and input before updating.
+Open a fresh Codex conversation and select Grow to load updated skills. For ChatGPT desktop local-marketplace installs, restart the app and test in a new chat; see [official OpenAI packaging guidance](https://developers.openai.com/plugins/build/plugins).
 
-If Codex or its plugin commands are unavailable, update a plugin-capable Codex client first. A missing marketplace, local-checkout source, or different repository needs an explicit installation/source decision; do not remove it automatically or claim that a public Git refresh completed. Updating does not require uninstalling, forgetting credentials, reconnecting, or switching environments. Missing or expired credentials remain a separate setup issue.
+After verification on either host, the agent can run the newly installed Grow CLI's `capabilities` command with the existing credential and no environment override. Package updates and server capabilities are checked separately. Requests report the installed manifest version in `X-Grow-Plugin-Version`; a server update advisory prompts the agent to offer this workflow, without automatically refreshing or retrying commands. Successful command receipts remain valid, and uncertain writes must be recovered with their original mutation ID and input before updating.
+
+If your agent's plugin commands are unavailable, update Claude Code or Codex first. A missing marketplace, local-checkout source, or different repository needs an explicit installation/source decision; do not remove it automatically or claim that a public Git refresh completed. Updating does not require uninstalling, forgetting credentials, reconnecting, or switching environments. Missing or expired credentials remain a separate setup issue.
 
 ## Try it
 
@@ -85,4 +89,4 @@ One package, `plugins/grow-planning`, serves both agents: its `skills/` and `scr
 | Codex | `plugins/grow-planning/plugin.json` | `.agents/plugins/marketplace.json` |
 | Claude Code | `plugins/grow-planning/.claude-plugin/plugin.json` | `.claude-plugin/marketplace.json` |
 
-When publishing package changes, bump the version in both plugin manifests so hosts refresh their cached installation; `npm test` fails if the two manifests disagree on name, version, or description. `claude plugin validate .` checks the Claude Code catalog and manifest.
+When publishing package changes, bump the version in both plugin manifests so hosts refresh their cached installation; `npm test` fails if the two manifests disagree on name, version, or description. Run `claude plugin validate .` to check the Claude Code catalog and `claude plugin validate ./plugins/grow-planning` to check its plugin manifest and skills.

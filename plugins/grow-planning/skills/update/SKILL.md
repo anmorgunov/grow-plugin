@@ -64,7 +64,7 @@ claude plugin marketplace list --json
 claude plugin list --json
 ```
 
-Inspect the configured `grow` marketplace source and the installed `grow-planning@grow` entry. Record its version, scope, enabled state, and `installPath` before updating. The public source is the GitHub repository `anmorgunov/grow-plugin`. A `directory` source is a local checkout: stop and explain that the public refresh does not apply, as for Codex above. If `grow` is missing or points to a different repository, or the plugin is not installed, stop and offer the [repository installation instructions](https://github.com/anmorgunov/grow-plugin#install). Do not remove or replace a marketplace automatically.
+Inspect the configured `grow` marketplace source and the installed `grow-planning@grow` entry. Record its version, scope, enabled state, and `installPath` before updating. The public source is the GitHub repository `anmorgunov/grow-plugin`. A `directory` source is a local checkout: stop and explain that the public refresh does not apply to a local checkout. If `grow` is missing or points to a different repository, or the plugin is not installed, stop and offer the [repository installation instructions](https://github.com/anmorgunov/grow-plugin#install). Do not remove or replace a marketplace automatically.
 
 ### Refresh and verify the installed package
 
@@ -78,7 +78,7 @@ Use the scope recorded from the installed entry. Keep the marketplace name expli
 
 ### Resume in Claude Code
 
-Claude Code applies a plugin update after a restart. Ask the user to restart Claude Code or run `/reload-plugins`, then continue in a fresh session. Do not claim that the current session hot-reloaded its skills.
+Claude Code does not apply a plugin update to a running session by itself. Ask the user to run `/reload-plugins` or restart Claude Code to load the updated skills. Do not claim that the current session hot-reloaded its skills.
 
 ## After either update
 
