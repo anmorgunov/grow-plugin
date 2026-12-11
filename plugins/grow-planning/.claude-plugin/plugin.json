@@ -1,0 +1,10 @@
+{
+    "name": "grow-planning",
+    "displayName": "Grow",
+    "version": "0.3.0",
+    "description": "Plan Grow projects, tasks, arcs, goals, context, study chapters, calendars and exercise settings; analyze historical time without timer control.",
+    "author": { "name": "anmorgunov", "url": "https://github.com/anmorgunov" },
+    "homepage": "https://github.com/anmorgunov/grow-plugin",
+    "repository": "https://github.com/anmorgunov/grow-plugin",
+    "keywords": ["grow", "planning", "productivity"]
+}
