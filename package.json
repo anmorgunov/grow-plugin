@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test plugins/grow-planning/tests/client.test.mjs"
+    "test": "node --test plugins/grow-planning/tests/client.test.mjs tests/manifests.test.mjs"
   },
   "engines": {
     "node": ">=22"

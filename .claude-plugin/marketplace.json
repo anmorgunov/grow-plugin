@@ -1,0 +1,15 @@
+{
+    "name": "grow",
+    "description": "Grow planning skills and a scoped HTTP client for Claude Code and Codex.",
+    "owner": {
+        "name": "anmorgunov",
+        "url": "https://github.com/anmorgunov"
+    },
+    "plugins": [
+        {
+            "name": "grow-planning",
+            "source": "./plugins/grow-planning",
+            "category": "productivity"
+        }
+    ]
+}
